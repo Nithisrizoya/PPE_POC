@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Large binary artifacts — too big for GitHub
+ppe-monitor.tar
+*.tar
+*.tar.gz
+
+# Generated output (videos, runtime data)
+output/
+
+# Node dependencies and build output
+node_modules/
+dashboard/client/dist/
+
+# Environment files
+.env
+.env.*

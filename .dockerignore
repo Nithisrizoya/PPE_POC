@@ -1,0 +1,36 @@
+# ── Python ────────────────────────────────────────────────────────────────────
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.Python
+
+# ── Node ──────────────────────────────────────────────────────────────────────
+dashboard/client/node_modules/
+# dist is built fresh inside Docker — exclude any local build
+dashboard/client/dist/
+
+# .env is intentionally included — credentials baked in for offline distribution
+
+# ── Runtime output — mounted as a volume, not baked in ───────────────────────
+output/
+
+# ── Git ───────────────────────────────────────────────────────────────────────
+.git/
+.gitignore
+.gitattributes
+
+# ── OS / IDE ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log

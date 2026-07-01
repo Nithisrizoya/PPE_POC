@@ -1,0 +1,25 @@
+zones:
+  default:
+    name: "Construction Zone"
+    helmet: true
+    vest: true
+
+  loading:
+    name: "Loading Zone"
+    helmet: true
+    vest: true
+
+  warehouse:
+    name: "Warehouse"
+    helmet: true
+    vest: true
+
+  office:
+    name: "Office Area"
+    helmet: false
+    vest: false
+
+  inspection:
+    name: "Inspection Bay"
+    helmet: true
+    vest: false

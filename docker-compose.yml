@@ -1,0 +1,48 @@
+services:
+
+  ppe-monitor:
+    build: .
+    image: ppe-monitor:latest
+    container_name: ppe-monitor
+    ports:
+      - "3001:3001"          # open http://localhost:3001 in your browser
+    volumes:
+      # Persist annotated videos, snapshots, and event logs across restarts.
+      # To reset all detection history: docker compose down -v
+      - ppe_output:/app/output
+    environment:
+      PORT: "3001"
+      RECIPIENT_EMAIL: "srmsiva1613@gmail.com"
+      # SMTP credentials are baked into the image from .env
+      # Override here if you want to use different credentials:
+      # SMTP_USER: "you@gmail.com"
+      # SMTP_PASS: "your_app_password"
+    restart: unless-stopped
+
+    # ── Live camera (webcam) support ─────────────────────────────────────────
+    # WHY live detection doesn't work on Windows/Mac Docker:
+    #   Docker containers run inside a Linux VM (WSL2 on Windows, HyperKit on Mac).
+    #   The webcam USB device lives on the Windows/Mac host — the Linux VM has no
+    #   access to it.  cv2.VideoCapture(0) opens /dev/video0 which doesn't exist
+    #   inside the container on Windows/Mac.
+    #
+    # FIX on Linux (native Docker):
+    #   Uncomment the two lines below — the host's webcam passes straight through.
+    # devices:
+    #   - /dev/video0:/dev/video0
+    #
+    # FIX on Windows (Docker Desktop):
+    #   Install usbipd-win, then run as Administrator:
+    #     winget install usbipd
+    #     usbipd list                     # find your webcam bus ID e.g. 2-3
+    #     usbipd bind --busid 2-3
+    #     usbipd attach --wsl --busid 2-3
+    #   Then uncomment the devices lines above.
+    #   Re-run `usbipd attach` every time you reboot.
+    #
+    # NOTE: Video Detection (upload a recorded file) works perfectly without
+    #       any of this — no webcam passthrough needed.
+
+volumes:
+  ppe_output:
+    driver: local

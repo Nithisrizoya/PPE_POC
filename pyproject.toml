@@ -1,0 +1,12 @@
+[project]
+name = "ppe-poc"
+version = "0.1.0"
+description = "PPE Detection POC — Helmet & Vest using YOLOv8 + ByteTrack"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "ultralytics>=8.2.0",
+    "supervision>=0.22.0",
+    "opencv-python>=4.9.0",
+    "numpy>=1.26.0",
+]
